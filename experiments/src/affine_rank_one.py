@@ -131,6 +131,13 @@ class AffineInstance:
         return self.objective.prox(shifted_center)
 
     def audit(self, x: Array, multiplier: float) -> dict[str, float | bool]:
+        if not (np.all(np.isfinite(x)) and math.isfinite(multiplier)):
+            return {
+                "R_feas": math.nan,
+                "R_stat": math.nan,
+                "R_prox": math.nan,
+                "accepted": False,
+            }
         gradient = self.objective.gradient(x)
         stationarity = gradient + multiplier * self.normal
         feasibility = self.feasibility(x)
