@@ -135,7 +135,7 @@ class AffineInstance:
         stationarity = gradient + multiplier * self.normal
         feasibility = self.feasibility(x)
         prox = self.lagrangian_prox(x, multiplier)
-        normal_term = abs(multiplier)  # ||A^T y|| because ||v_1||=1.
+        normal_term = abs(multiplier) * float(np.linalg.norm(self.normal))
         residuals = {
             "R_feas": abs(feasibility) / (1.0 + abs(self.rhs)),
             "R_stat": float(np.linalg.norm(stationarity))
@@ -147,7 +147,13 @@ class AffineInstance:
                 + normal_term
             ),
         }
-        residuals["accepted"] = bool(max(residuals.values()) <= ACCEPTANCE_TOL)
+        values = list(residuals.values())
+        residuals["accepted"] = bool(
+            np.all(np.isfinite(x))
+            and math.isfinite(multiplier)
+            and all(math.isfinite(value) for value in values)
+            and max(values) <= ACCEPTANCE_TOL
+        )
         return residuals
 
 
@@ -156,8 +162,9 @@ def make_instance(config: Mapping[str, Any], seed: int) -> AffineInstance:
     eigenvalues = np.linspace(4.0, 0.5, dimension, dtype=float)
     eigenvectors = _orthogonal_matrix(dimension, seed)
     matrix = (eigenvectors * eigenvalues[np.newaxis, :]) @ eigenvectors.T
-    # lambda*rho=0.8, hence beta_x=5>rho=4.
-    objective = RankOneProblem(eigenvalues, eigenvectors, matrix, beta_x=5.0)
+    # Default lambda*rho=0.8, hence beta_x=5>rho=4.
+    beta_x = float(config.get("beta_x", 5.0))
+    objective = RankOneProblem(eigenvalues, eigenvectors, matrix, beta_x=beta_x)
     return AffineInstance(
         objective=objective,
         normal=eigenvectors[:, 0].copy(),
@@ -377,7 +384,10 @@ def run(config: Mapping[str, Any], seed: int) -> dict[str, Any]:
             np.asarray(row["x"], dtype=float), float(row["multiplier"])
         )
         audit.pop("accepted")
-        maximum_catalog_residual = max(maximum_catalog_residual, *audit.values())
+        values = [float(value) for value in audit.values()]
+        if not all(math.isfinite(value) for value in values):
+            raise RuntimeError("affine analytic catalog produced non-finite residual")
+        maximum_catalog_residual = max(maximum_catalog_residual, *values)
     if maximum_catalog_residual > 2.0e-10:
         raise RuntimeError(
             f"affine analytic catalog failed audit: {maximum_catalog_residual:.3e}"

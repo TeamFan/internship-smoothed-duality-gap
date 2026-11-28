@@ -146,15 +146,11 @@ def make_instance(config: Mapping[str, Any], seed: int) -> BoxQP:
     q_values[0], r_values[0] = 1.1, -0.22
     for offset, index in enumerate(range(1, 1 + concave)):
         q_values[index] = -2.0 - 0.12 * offset
-        stationary = 0.30 + 0.035 * offset
-        r_values[index] = -q_values[index] * stationary
     for offset, index in enumerate(range(1 + concave, dimension)):
         q_values[index] = 1.25 + 0.15 * offset
-        stationary = 0.28 + 0.08 * ((offset + 1) % 4)
-        r_values[index] = -q_values[index] * stationary
 
-    # The perturbation removes repeated Hessian entries.  Recomputing r keeps
-    # the stationary coordinates printed in the report exactly unchanged.
+    # The perturbation removes repeated Hessian entries.  Computing r after
+    # perturbing q keeps the stationary coordinates printed in the report exact.
     q_values += rng.uniform(-2.0e-4, 2.0e-4, size=dimension)
     for offset, index in enumerate(range(1, 1 + concave)):
         r_values[index] = -q_values[index] * (0.30 + 0.035 * offset)
@@ -411,9 +407,10 @@ def run(config: Mapping[str, Any], seed: int) -> dict[str, Any]:
     for row in catalog:
         audit = problem.audit(np.asarray(row["x"]), float(row["multiplier"]))
         audit.pop("accepted")
-        maximum_catalog_residual = max(
-            maximum_catalog_residual, *(float(value) for value in audit.values())
-        )
+        values = [float(value) for value in audit.values()]
+        if not all(math.isfinite(value) for value in values):
+            raise RuntimeError("box analytic catalog produced non-finite residual")
+        maximum_catalog_residual = max(maximum_catalog_residual, *values)
     if len(catalog) != 27 or maximum_catalog_residual > 2.0e-12:
         raise RuntimeError(
             "box analytic catalog failed its cardinality or residual audit"

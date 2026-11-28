@@ -123,8 +123,12 @@ def reproduce(config_path: Path = DEFAULT_CONFIG, strict: bool = True) -> dict[s
     escape.plot_box_states(box["problem"], figures)
     escape.plot_hessian_flat(flat_rows, figures)
 
+    try:
+        config_label = config_path.relative_to(ROOT).as_posix()
+    except ValueError:
+        config_label = config_path.name
     metadata = {
-        "config": config_path.relative_to(ROOT).as_posix(),
+        "config": config_label,
         "elapsed_seconds": time.perf_counter() - started,
         "python": sys.version.split()[0],
         "platform": platform.platform(),

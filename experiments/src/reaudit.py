@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import csv
 import json
+import math
 
 import numpy as np
 
@@ -31,12 +32,21 @@ def main() -> None:
         natural, _, gradient = problem.natural_mapping(x, y)
         prox, _ = problem.lagrangian_prox(x, y)
         audit = problem.audit(x, y)
-        legacy_accepted = max(
-            audit["R_feas"], audit["R_Cprox"],
-            np.linalg.norm(natural) / (1 + np.linalg.norm(gradient)),
-            problem.beta_x * np.linalg.norm(x - prox)
-            / (1 + problem.beta_x * np.linalg.norm(x) + abs(y)),
-        ) <= box_qp.ACCEPTANCE_TOL
+        legacy_values = (
+            float(audit["R_feas"]),
+            float(audit["R_Cprox"]),
+            float(np.linalg.norm(natural) / (1 + np.linalg.norm(gradient))),
+            float(
+                problem.beta_x * np.linalg.norm(x - prox)
+                / (1 + problem.beta_x * np.linalg.norm(x) + abs(y))
+            ),
+        )
+        legacy_accepted = bool(
+            np.all(np.isfinite(x))
+            and math.isfinite(y)
+            and all(math.isfinite(value) for value in legacy_values)
+            and max(legacy_values) <= box_qp.ACCEPTANCE_TOL
+        )
         accepted = bool(audit["accepted"])
         nearest, distance = box_qp._nearest_catalog(x, y, catalog)
         matched = accepted and distance <= box_qp.MATCHING_TOL

@@ -43,9 +43,13 @@ def _box_escape_row(problem: BoxQP, row: Mapping[str, Any]) -> dict[str, Any]:
         witness_index = int(negative_interiors[0])
     elif wrong_bounds:
         thresholds = []
+        x_row = row["x"]
         for index in wrong_bounds:
             a_i = -float(problem.r[index]) / float(problem.q[index])
-            thresholds.append((a_i * (2.0 + problem.lam * float(problem.q[index])), index))
+            dist_to_stationary = a_i if float(x_row[index]) <= 0.5 else 1.0 - a_i
+            thresholds.append(
+                (dist_to_stationary * (2.0 + problem.lam * float(problem.q[index])), index)
+            )
         radius, witness_index = min(thresholds)
         radius_class = "positive finite"
     else:
@@ -232,6 +236,8 @@ def _q3_prox(center: float, lam: float) -> float:
 def hessian_flat_rows(config: Mapping[str, Any]) -> list[dict[str, Any]]:
     lam = float(config["lambda"])
     rho = float(config["rho"])
+    if not math.isclose(rho, 24.0 / 5.0, rel_tol=1.0e-12, abs_tol=1.0e-12):
+        raise ValueError(f"expected q3 weak-convexity modulus rho=4.8, got {rho}")
     rows: list[dict[str, Any]] = []
     for delta in sorted(float(item) for item in config["radii"]):
         center = 1.0 - delta
@@ -319,10 +325,13 @@ def plot_hessian_flat(rows: list[dict[str, Any]], output_directory: Path) -> Non
             "alpha": 0.92,
         },
     )
+    lam_value = float(q3_rows[0]["lambda"])
+    lam_rho_value = float(q3_rows[0]["lambda_rho"])
+    lam_text = "1/8" if math.isclose(lam_value, 0.125, rel_tol=1.0e-12) else f"{lam_value:g}"
     axis.text(
         0.95,
         0.94,
-        r"$\lambda=1/8\quad(\lambda\rho=0.6)$",
+        rf"$\lambda={lam_text}\quad(\lambda\rho={lam_rho_value:g})$",
         transform=axis.transAxes,
         ha="right",
         va="top",

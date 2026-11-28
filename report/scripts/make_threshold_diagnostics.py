@@ -24,9 +24,9 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 
-WORKSPACE = Path(__file__).resolve().parents[2]
-FIGURE_PNG_PATH = WORKSPACE / "report" / "figures" / "threshold_diagnostics.png"
-FIGURE_PDF_PATH = WORKSPACE / "report" / "figures" / "threshold_diagnostics.pdf"
+REPORT_ROOT = Path(__file__).resolve().parents[1]
+FIGURE_PNG_PATH = REPORT_ROOT / "figures" / "threshold_diagnostics.png"
+FIGURE_PDF_PATH = REPORT_ROOT / "figures" / "threshold_diagnostics.pdf"
 
 
 def real_roots(coefficients: list[float], tolerance: float = 1.0e-9) -> list[float]:

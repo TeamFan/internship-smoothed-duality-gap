@@ -139,6 +139,37 @@ class ReportExperimentTests(unittest.TestCase):
                 [envelope, polished], rtol=1e-9, atol=0)
             self.assertLess(row["prox_stationarity_residual"], 1e-12)
 
+    def test_affine_audit_rejects_nonfinite(self) -> None:
+        instance = affine_rank_one.make_instance(
+            self.config["affine_rank_one"], self.seed
+        )
+        row = affine_rank_one.analytic_catalog(instance)[0]
+        x = np.asarray(row["x"], dtype=float)
+        y = float(row["multiplier"])
+        self.assertTrue(instance.audit(x, y)["accepted"])
+        self.assertFalse(instance.audit(x, float("nan"))["accepted"])
+        bad_x = x.copy()
+        bad_x[0] = float("nan")
+        self.assertFalse(instance.audit(bad_x, y)["accepted"])
+
+    def test_affine_merit_gradients_match_finite_difference(self) -> None:
+        instance = affine_rank_one.make_instance(
+            self.config["affine_rank_one"], self.seed
+        )
+        rng = np.random.default_rng(713)
+        step = 1e-6
+        dim = instance.objective.dimension
+        for method in affine_rank_one.METHODS:
+            merit = affine_rank_one.Merit(instance, method)
+            for _ in range(5):
+                z = rng.normal(scale=0.6, size=dim + 1)
+                _, gradient = merit(z)
+                finite_difference = np.array([
+                    (merit(z + step * e)[0] - merit(z - step * e)[0]) / (2 * step)
+                    for e in np.eye(dim + 1)
+                ])
+                np.testing.assert_allclose(gradient, finite_difference, atol=2e-6, rtol=2e-5)
+
 
 if __name__ == "__main__":
     unittest.main()
