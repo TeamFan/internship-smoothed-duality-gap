@@ -220,17 +220,43 @@ The proximal residual accepts more endpoints than SC-SDG but finds fewer
 branches, illustrating why endpoint success alone is not a sufficient
 measure of coverage.
 
-The box result favors SC-SDG for this common-start L-BFGS-B comparison.
-It also reflects a regularity difference: unlike the other two box
-merits, SC-SDG does not require differentiating the clipping map.
-The comparison uses one seed and one Sobol scramble, so the observed
-coverage reflects both the merit and its interaction with L-BFGS-B.
-The endpoint counts are also sensitive to floating-point details: the run in
-\Cref{tab:root-recovery} was made on Windows~11 with CPython~3.14, and with
-the same pinned NumPy, SciPy and Matplotlib versions on macOS (arm64,
-CPython~3.11) one affine SC-SDG start (start~45) ends just inside the
-acceptance tolerance, giving \(160/160\) instead of \(159/160\); all
-\(768\) box endpoints and every distinct-root count are unchanged.
+\paragraph{How many starts are needed?}
+For a method with $N$ starts let $h_r$ count the accepted endpoints
+matched to branch $r$. A uniform subset of $k$ starts misses that branch
+exactly when all $k$ draws come from its $N-h_r$ misses. Summing the
+inclusion probabilities gives the expected number of distinct roots,
+\[
+ \mathbb E D_k=\sum_r\left(1-\frac{\binom{N-h_r}{k}}{\binom Nk}\right).
+\]
+The expectation conditions on the observed design. It requires neither
+independent hits across branches nor a model for optimizer trajectories.
+
+\begin{table}[htbp]
+\centering
+\caption{Expected distinct roots under sampling without replacement.
+Singletons are roots reached from exactly one start in the full design.}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Family & Merit & $k=32$ & $k=128$ & Singletons \\
+\midrule
+Affine & SC--SDG & 11.24 & 14.95 & 0 \\
+ & Proximal residual & 12.25 & 14.79 & 1 \\
+ & KKT residual & 9.25 & 14.69 & 1 \\
+Box & SC--SDG & 9.87 & 22.21 & 5 \\
+ & Proximal residual & 6.92 & 9.00 & 2 \\
+ & Natural KKT residual & 3.67 & 10.87 & 7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On the affine problem the proximal residual leads at 32 starts, while the
+three means differ by less than 0.26 roots at 128. On the box, five of the
+27 SC--SDG branches have only one witness each. Halving the budget
+reduces expected coverage to 22.21. The comparison reflects one Sobol
+scramble and the interaction between each merit and L-BFGS-B. In
+particular, the SC--SDG gradient avoids differentiating the clipping
+operation. Affine endpoint acceptance is sensitive to roundoff at start 45,
+whereas the distinct-root counts agree across the recorded platforms.
 
 \subsection{Distinguishing the recovered candidates}
 \label{subsec:experiments-escape}
