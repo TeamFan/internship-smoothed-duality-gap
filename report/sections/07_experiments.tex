@@ -153,8 +153,8 @@ Each merit is minimized with L-BFGS-B
 identical starts within each problem.  The affine comparison uses \(160\)
 isotropic primal starts with log-uniform radii in \([0.08,3.2]\) and
 Gaussian multipliers of standard deviation \(1.8\).  The box comparison
-uses \(256\) scrambled Sobol' points \citep{Owen1998}, generated with
-SciPy's linear-matrix scramble and digital shift, in
+uses \(256\) Sobol' points \citep{Owen1998} with a linear matrix
+scramble followed by a digital shift. The starting points lie in
 \([0,1]^7\times[-4,4]\). The multiplier interval applies only at
 initialization.  Affine iterates are unbounded in both variables.
 The master seed is \(20260709\).  Catalog matching takes place after optimization.  Analytic gradients are supplied for the
