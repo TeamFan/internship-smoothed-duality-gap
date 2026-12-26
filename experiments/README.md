@@ -1,6 +1,6 @@
 # Stationary point searches and proximal escape
 
-[Section 6 of the report](../report/main.pdf) compares three objectives
+[Section 6 of the report](https://teamfan.github.io/internship-smoothed-duality-gap/smoothed-duality-gaps.pdf) compares three objectives
 from common starting points. The [configuration](config/report.json)
 sets the master seed (20260709), dimensions, tolerances and reference
 counts. The [implementation notes](IMPLEMENTATION.md) specify the random

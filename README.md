@@ -1,6 +1,6 @@
 # Smoothed duality gaps beyond convexity
 
-[Internship report](report/main.pdf) · [Download PDF](https://github.com/TeamFan/internship-smoothed-duality-gap/raw/refs/heads/main/report/main.pdf) · [LaTeX](report/main.tex) · [References](report/references.bib) · [Experiments](experiments/) · [Citation](CITATION.cff)
+[Read PDF](https://teamfan.github.io/internship-smoothed-duality-gap/smoothed-duality-gaps.pdf) · [GitHub](report/main.pdf) · [LaTeX](report/main.tex) · [References](report/references.bib) · [Experiments](experiments/) · [Citation](CITATION.cff)
 
 What does a zero smoothed duality gap certify when the objective is
 weakly convex? I studied this question during my M2 internship at Télécom
