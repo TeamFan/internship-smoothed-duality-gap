@@ -1,6 +1,6 @@
 """Recheck retained box endpoints without rerunning the local optimizers.
 
-The revision table compares the former multiplier-scaled tests with the
+The normalization table compares multiplier-scaled tests with the
 primal-scaled tests on exactly the same points. Catalog matching is assessed
 separately from residual acceptance. No search trajectories are changed.
 """
@@ -32,7 +32,7 @@ def main() -> None:
         natural, _, gradient = problem.natural_mapping(x, y)
         prox, _ = problem.lagrangian_prox(x, y)
         audit = problem.audit(x, y)
-        legacy_values = (
+        multiplier_scaled_values = (
             float(audit["R_feas"]),
             float(audit["R_Cprox"]),
             float(np.linalg.norm(natural) / (1 + np.linalg.norm(gradient))),
@@ -41,42 +41,42 @@ def main() -> None:
                 / (1 + problem.beta_x * np.linalg.norm(x) + abs(y))
             ),
         )
-        legacy_accepted = bool(
+        multiplier_scaled_accepted = bool(
             np.all(np.isfinite(x))
             and math.isfinite(y)
-            and all(math.isfinite(value) for value in legacy_values)
-            and max(legacy_values) <= box_qp.ACCEPTANCE_TOL
+            and all(math.isfinite(value) for value in multiplier_scaled_values)
+            and max(multiplier_scaled_values) <= box_qp.ACCEPTANCE_TOL
         )
         accepted = bool(audit["accepted"])
         nearest, distance = box_qp._nearest_catalog(x, y, catalog)
         matched = accepted and distance <= box_qp.MATCHING_TOL
-        changes[row["method"]].append((legacy_accepted, accepted, matched, nearest["oracle_id"]))
+        changes[row["method"]].append((multiplier_scaled_accepted, accepted, matched, nearest["oracle_id"]))
         row.update(audit)
         row.update(matched=matched, oracle_distance=distance,
                    oracle_id=nearest["oracle_id"] if matched else "unmatched",
                    oracle_type=nearest["type"] if matched else "unmatched")
-    revisions = []
+    comparisons = []
     for method, checks in changes.items():
-        revisions.append({
+        comparisons.append({
             "method": method,
-            "legacy_accepted": sum(int(item[0]) for item in checks),
-            "revised_accepted": sum(int(item[1]) for item in checks),
+            "multiplier_scaled_accepted": sum(int(item[0]) for item in checks),
+            "primal_scaled_accepted": sum(int(item[1]) for item in checks),
             "matched_endpoints": sum(int(item[2]) for item in checks),
             "accepted_unmatched": sum(int(item[1] and not item[2]) for item in checks),
             "distinct_roots": len({item[3] for item in checks if item[2]}),
-            "changed_decisions": sum(int(item[0] != item[1]) for item in checks),
+            "disagreements": sum(int(item[0] != item[1]) for item in checks),
         })
     summary_path = RESULTS / "tables" / "branch_recovery_summary.csv"
     with summary_path.open(newline="", encoding="utf-8") as stream:
         summary = list(csv.DictReader(stream))
     for row in summary:
         if row["family"] == "box QP":
-            revision = next(item for item in revisions if item["method"] == row["method"])
-            row.update(accepted_endpoints=revision["revised_accepted"],
-                       distinct_roots=revision["distinct_roots"])
+            comparison = next(item for item in comparisons if item["method"] == row["method"])
+            row.update(accepted_endpoints=comparison["primal_scaled_accepted"],
+                       distinct_roots=comparison["distinct_roots"])
     write_csv(path, candidates)
     write_csv(summary_path, summary)
-    write_csv(RESULTS / "tables" / "box_audit_revision.csv", revisions)
+    write_csv(RESULTS / "tables" / "box_normalization.csv", comparisons)
     _write_table_fragment(summary, RESULTS / "tables" / "branch_recovery_rows.tex")
 
     # Archive the inputs underlying the retained run, after checking that the
@@ -97,7 +97,7 @@ def main() -> None:
     np.savez(inputs / "reported_inputs.npz", V=affine.objective.eigenvectors,
              M=affine.objective.matrix, eigenvalues=affine.objective.eigenvalues,
              box_q=problem.q, box_r=problem.r, **arrays)
-    print(json.dumps(revisions, indent=2))
+    print(json.dumps(comparisons, indent=2))
 
 
 if __name__ == "__main__":

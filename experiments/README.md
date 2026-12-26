@@ -96,13 +96,19 @@ To re-audit retained box endpoints without changing the optimization runs:
 python -m sdg_report_experiments.reaudit
 ```
 
-This compares the former multiplier-scaled acceptance test with the revised
+This compares multiplier-scaled residuals with the
 primal-scaled test and records separate acceptance and catalog-match counts
-in `results/tables/box_audit_revision.csv`. The retained 768 endpoints give
-unchanged decisions and no accepted unmatched endpoints. The same command
+in `results/tables/box_normalization.csv`. The retained 768 endpoints give
+identical decisions under both normalizations and no accepted unmatched endpoints. The same command
 verifies the documented generators against every saved initial point and
 saves the matrices, coefficients and common starting arrays in
 `results/inputs/reported_inputs.npz`.
+
+Run `python src/coverage_budget.py` from this directory for an independent
+NumPy calculation of residuals, nearest roots and the expected number of
+distinct branches at each start budget. It reads the archived instance
+matrices and checks all 1,248 endpoints before writing
+`results/tables/coverage_budget.csv`.
 
 ## Reading the code
 

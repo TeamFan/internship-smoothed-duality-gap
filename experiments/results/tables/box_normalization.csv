@@ -1,0 +1,4 @@
+method,multiplier_scaled_accepted,primal_scaled_accepted,matched_endpoints,accepted_unmatched,distinct_roots,disagreements
+sc_sdg,101,101,101,0,27,0
+proximal_residual,109,109,109,0,10,0
+natural_kkt_residual,33,33,33,0,16,0

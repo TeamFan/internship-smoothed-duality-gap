@@ -97,8 +97,7 @@ are the arguments of these projections; the Boolean mask `free` implements
 differentiate the proximal map.
 
 The branch-search callbacks evaluate the SDG by direct objective differences;
-no clipping of negative roundoff values is applied. This revision retains
-those evaluations and the recorded search trajectories. Near-zero gap
+no clipping of negative roundoff values is applied. Near-zero gap
 values may suffer cancellation, so endpoint acceptance uses the independently
 recomputed residuals below, not the merit value or optimizer success flag.
 
