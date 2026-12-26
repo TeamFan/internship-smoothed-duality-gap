@@ -168,8 +168,7 @@ Applying the level-proximal resolvent relation
   \label{eq:sdg-global-fixed-point}
 \end{equation}
 Here \(P_{\beta_x^{-1}}\) is allowed to be set-valued.  Thus an arbitrary
-curvature zero is a \emph{global} proximal fixed point, not merely a
-stationary point of the inner model.
+curvature zero requires \(x\) to minimize the proximal model globally.
 
 \subsection{Uniform smoothing and residual estimates}
 
@@ -281,9 +280,8 @@ solve.
 
 \begin{remark}[The boundary]
   At \(\beta_x=\rho>0\), the KKT-to-zero argument still yields a global
-  quadratic support and therefore zero gap at a KKT pair.  However, an
-  arbitrary inner problem is only convex, not strongly convex: it may be
-  noncoercive or have multiple minimizers.  We therefore reserve
+  quadratic support and therefore zero gap at a KKT pair. At other centers
+  the convex inner problem may be noncoercive or have multiple minimizers.  We therefore reserve
   \emph{safe computational regime} for the strict condition
   \(\beta_x>\rho\), and treat the closed-boundary zero-set statement through
   the pointwise criterion in \Cref{sec:thresholds}.
@@ -424,9 +422,8 @@ The factor \(1/2\) is sharp: for \(q(u)=\mu u^2/2\), the point
 
 The residual in \Cref{lem:inexact-safe-prox} is the full subdifferential
 residual.  For an extended-valued box model it therefore includes the normal
-cone of the box, not only the gradient of the smooth quadratic part.  This is
-the residual required when the enclosure is applied to an inexact box
-proximal evaluation.
+cone of the box together with the gradient of the smooth quadratic part.
+Omitting the normal component could overstate the residual at a bound.
 
 \subsection{Stationary geometry of the SDG}
 \label{subsec:sdg-merit-geometry}

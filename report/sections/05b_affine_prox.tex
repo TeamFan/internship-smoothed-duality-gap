@@ -196,9 +196,9 @@ escape certificate.
 Using these proximal oracles, fix the KKT candidate \(x\) and
 a trial radius \(\delta>0\), and minimize
 \(F(d):=\Moreau_\lambda^{\Cset}(x+d)\) over
-\(D_\delta=\Tspace\cap B_\delta(0)\).  Here the optimization variable is the
-center perturbation \(d\), not the candidate \(x\).  Finding any
-\(d\in D_\delta\) with \(F(d)<f(x)\) is sufficient: the recovered point
+\(D_\delta=\Tspace\cap B_\delta(0)\).  The candidate \(x\) stays fixed as the
+center perturbation \(d\) varies. If \(d\in D_\delta\) satisfies
+\(F(d)<f(x)\), the recovered point
 \(p=P_\lambda^{\Cset}(x+d)\) then satisfies
 \(f(p)\le F(d)<f(x)\) by \cref{eq:recovery-identity}.
 

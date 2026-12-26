@@ -1,23 +1,21 @@
 # Experiments for *Smoothed Duality Gaps Beyond Convexity*
 
 This directory is the self-contained numerical companion to the internship
-report.  It contains only the experiments retained in Section 6.  All problem
-data are synthetic and are generated from `config/report.json`; the code reads
-no other results or modules.
+report.  It contains only the experiments retained in Section 6.  The experiment configuration in `config/report.json` determines the synthetic instances and starts.
 
 ## Results covered
 
-| Report item | Code | Generated artifact |
+| Report item | Code | Output |
 | --- | --- | --- |
 | Table 6.1, affine rank-one rows | `affine_rank_one.py` | `results/tables/branch_recovery_summary.csv` |
 | Table 6.1, box-QP rows | `box_qp.py` | `results/tables/branch_recovery_summary.csv` |
+| Table 6.2, expected distinct roots | `coverage_budget.py` | `results/tables/coverage_budget.csv` |
+| Table 6.3, completion of each target set | `cover_time.py` | `results/tables/cover_time.csv` |
 | Box-state illustration, Figure 6.1 | `escape.py` | `box_states.pdf` |
 | Proposition 6.1 audit and Figure 6.2 | `escape.py` | `box_escape_catalog.csv`, `box_qp_proximal_escape.pdf` |
 | Hessian-inconclusive illustration and Figure 6.3 | `escape.py` | `hessian_flat_decreases.csv`, `experiment_high_order_escape.pdf` |
 
-The per-start endpoint tables are retained in `results/candidates/` so each
-aggregate count can be audited without rerunning the optimizers.  They are
-generated evidence, never source inputs.
+The per-start endpoint tables in `results/candidates/` supply the branch labels and merit call counts for the coverage calculations.
 
 ## Repository layout
 
@@ -110,6 +108,13 @@ distinct branches at each start budget. It reads the archived instance
 matrices and checks all 1,248 endpoints before writing
 `results/tables/coverage_budget.csv`.
 
+Run `python src/cover_time.py` to compute `results/tables/cover_time.csv`
+from the same endpoint tables. Integer polynomial coefficients count the
+subsets covering all targets. The mean work includes each recorded merit
+call count weighted by the probability that the run is reached in a
+random permutation. Empty time and cost fields indicate an unattainable
+target set. The permutation distribution conditions on the recorded starts.
+
 ## Reading the code
 
 - [Implementation details](IMPLEMENTATION.md) records random substreams,
@@ -125,15 +130,6 @@ matrices and checks all 1,248 endpoints before writing
 - `runner.py` owns all output paths and records exact software versions in
   `results/run_metadata.json`.
 
-## Scope
+## Citation
 
-The repository reproduces the finite runs reported in the text.  It does not
-contain the discarded unconstrained calibration, local-minimizer baselines,
-parameter scans, heatmaps or historical development experiments.
-
-## Citation and archival release
-
-`CITATION.cff` provides GitHub's machine-readable citation metadata.  Before a
-public release, select an explicit open-source license, create a versioned tag,
-archive that tag in a DOI-minting repository such as Zenodo, and add the final
-repository URL and DOI to `CITATION.cff`.
+[The citation metadata](CITATION.cff) identifies the accompanying report.

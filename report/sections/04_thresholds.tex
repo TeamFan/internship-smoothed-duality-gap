@@ -180,8 +180,8 @@ If \(x\ne0\), the inner infimum is \(-\infty\); at the stationary point
 the quartic model in \cref{ex:double-well} has the unique boundary minimizer
 \(u=0\).  The boundary can therefore be attained uniquely, attained
 nonuniquely, or fail to have a finite value, depending on the center and the
-recession behavior.  What is lost at equality is the uniform
-strong-convexity guarantee, not the KKT-to-zero implication at a KKT pair.
+recession behavior.  At equality every KKT pair still gives zero gap.
+The uniform strong-convexity guarantee requires a strict inequality.
 
 \begin{corollary}[Global saddle case]
   Let \(x\in\Cset\cap\operatorname{dom}f\) and \(y\in\R^m\).  Then
@@ -193,9 +193,8 @@ strong-convexity guarantee, not the KKT-to-zero implication at a KKT pair.
 Thus the spectrum between \(0\) and \(\rho\) has a precise interpretation.
 A global saddle needs no primal smoothing.  If
 \(x\notin\argmin_u\Lagr(u,y)\), then
-\(\beta_{\crit}(x,y)>0\); here globality refers to minimization of the
-all-space Lagrangian at the fixed multiplier \(y\), not to minimization of
-\(f\) over \(\Cset\).  The uniform constant \(\rho\) is only a worst-case
+\(\beta_{\crit}(x,y)>0\). The comparison ranges over the entire space
+at the fixed multiplier \(y\).  The uniform constant \(\rho\) is only a worst-case
 upper bound, and exact evaluation of the pointwise threshold is a global
 supremum over \(u\).
 
@@ -283,10 +282,9 @@ from selection of a nonglobal local branch despite global attainment.
 Here \(\beta_{\crit}(0,0)=1=\rho\), and at the boundary the proximal model is
 \(u^4/4\) with a unique minimizer.  This is the unique-attainment branch of
 the boundary alternatives described by
-\cref{eq:boundary-flat-linear-model}.  The example also separates two notions
-of globality: \(x=0\) is the unique global minimizer on the feasible set
-\(\{0\}\), but it is not a global minimizer of the all-space Lagrangian.
-Accordingly its pointwise Lagrangian support threshold is positive.
+\cref{eq:boundary-flat-linear-model}.  The feasible set is the singleton \(\{0\}\).
+The all-space Lagrangian admits lower values away from zero, which
+explains the positive support threshold at the constrained minimizer.
 
 Consider the tilted quartic
 \begin{equation}

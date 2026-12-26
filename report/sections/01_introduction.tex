@@ -96,7 +96,7 @@ The proximal curvature creates two distinct regimes.  If the primal
 smoothing curvature \(\beta_x\) is larger than \(\rho\), the inner SDG
 problem is strongly convex and has a unique global minimizer; we call this
 the uniform safe regime.  Below this threshold, the inner problem may be
-nonconvex and a local routine is not an oracle for the value-defined gap.
+nonconvex and a local inner solve can underestimate the gap.
 At the same time, the global modulus
 \(\rho\) can be conservative at a fixed KKT pair.  The least curvature that
 supports the Lagrangian globally at that pair is a pointwise quantity, and

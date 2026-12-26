@@ -21,15 +21,14 @@ primal–dual optimization. This work studies the self-centered SDG for a
   escape** test (feasible perturbation followed by hard-constrained proximal
   polishing) rejects nonglobal KKT points;
 * experiments with complete analytic stationary catalogs compare the SDG, a
-  proximal residual and a KKT residual as root-discovery objectives (the SDG
-  recovers all 27 KKT branches of a weakly convex box problem).
+  proximal residual and a KKT residual as root-discovery objectives (the gap search recovers all 27 box branches, while the proximal residual takes fewer starts to find the eight minima).
 
 ## Repository layout
 
 | Folder | Content |
 |---|---|
 | [`report/`](report) | Internship report (`main.tex`, sections, bibliography, figure scripts) and the compiled `main.pdf` |
-| [`experiments/`](experiments) | Self-contained Python package reproducing every number and figure of the experimental section (`python -m sdg_report_experiments`), with tests |
+| [`experiments/`](experiments) | Experiment code, stationary catalogs, endpoint tables and tests |
 
 ## Quick start
 
@@ -38,7 +37,10 @@ cd experiments
 python -m venv .venv && source .venv/bin/activate
 pip install -e .
 python -m unittest discover -s tests -v
-python -m sdg_report_experiments          # strict reproduction of Table 6.1 and Figures 6.1–6.3
+python -m sdg_report_experiments          # Table 6.1 and Figures 6.1–6.3
+python -m sdg_report_experiments.reaudit
+python src/coverage_budget.py             # Table 6.2
+python src/cover_time.py                  # Table 6.3
 ```
 
 ## References

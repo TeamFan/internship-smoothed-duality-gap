@@ -143,10 +143,9 @@ stationarity residual is replaced by the natural mapping
 \]
 The self-centered SDG (SC-SDG) uses the smooth finite extension in
 \Cref{prop:finite-box-sdg-extension}, minimized over
-\(x\in B\), \(y\in\R\).  These are the actual outer bounds:
-the primal variables stay in the box, whereas the multiplier is unbounded.
+\(x\in B\), \(y\in\R\).  The primal variables stay in the box and the multiplier ranges over the real line.
 All three merits have the same KKT
-zero set; the comparison concerns how readily local minimization reaches
+zero set. The comparison measures how readily local minimization reaches
 different parts of that set.
 
 Each merit is minimized with L-BFGS-B
@@ -156,10 +155,9 @@ isotropic primal starts with log-uniform radii in \([0.08,3.2]\) and
 Gaussian multipliers of standard deviation \(1.8\).  The box comparison
 uses \(256\) scrambled Sobol' points \citep{Owen1998}, generated with
 SciPy's linear-matrix scramble and digital shift, in
-\([0,1]^7\times[-4,4]\); this multiplier interval applies only to
+\([0,1]^7\times[-4,4]\). The multiplier interval applies only at
 initialization.  Affine iterates are unbounded in both variables.
-The master seed is \(20260709\).  The catalogs are used only to assess endpoints,
-not to initialize the searches.  Analytic gradients are supplied for the
+The master seed is \(20260709\).  Catalog matching takes place after optimization.  Analytic gradients are supplied for the
 smooth merits; the other box merits use piecewise-analytic derivatives,
 with clipping derivative zero at a transition.  We use CPython 3.14.0,
 NumPy 2.3.5 and SciPy 1.16.3, with \texttt{ftol=1e-15} and
@@ -199,7 +197,7 @@ catalog; there are no accepted unmatched endpoints.
 \begin{table}[htbp]
   \centering
   \caption{KKT recovery from common starts.  Accepted endpoints pass the
-  independent residual tests; distinct roots count different catalog matches.}
+  independent residual tests. Distinct roots count different catalog matches.}
   \label{tab:root-recovery}
   \small
   \setlength{\tabcolsep}{6pt}
@@ -217,8 +215,8 @@ In this run, all three merits recover the fifteen affine KKT pairs
 for the natural KKT residual.  All methods find the eight local minima;
 their saddle coverage is respectively \(19/19\), \(2/19\), and \(8/19\).
 The proximal residual accepts more endpoints than SC-SDG but finds fewer
-branches, illustrating why endpoint success alone is not a sufficient
-measure of coverage.
+branches. Repeated convergence to the same point accounts for the
+difference.
 
 \paragraph{How many starts are needed?}
 For a method with $N$ starts let $h_r$ count the accepted endpoints
@@ -258,16 +256,81 @@ particular, the SC--SDG gradient avoids differentiating the clipping
 operation. Affine endpoint acceptance is sensitive to roundoff at start 45,
 whereas the distinct-root counts agree across the recorded platforms.
 
+
+\subsubsection{When does the search reach every target?}
+
+A design can cover many roots on average while missing one particular
+branch in most subsets. Let $R$ be the set of targets, either the
+whole catalog or its local minima, including global ones. Reveal the $N$
+recorded starts in a uniformly random order and let $T_R$ be the first
+index by which all targets appear. If any target has zero hits,
+$T_R=+\infty$. Write $u=N-\sum_{r\in R} h_r$. The distribution is
+\begin{equation}\label{eq:cover-law}
+ F_R(k)=\Pr(T_R\le k)=
+ \frac{[z^k](1+z)^u\prod_{r\in R}\big((1+z)^{h_r}-1\big)}
+ {\binom Nk}.
+\end{equation}
+Indeed, the first $k$ starts form a uniform subset. Every target
+contributes a nonempty subset of its hits, and any subset of the other
+$u$ starts can accompany them. The groups are disjoint because each
+endpoint receives at most one label. Integer polynomial multiplication
+counts these subsets exactly.
+
+\begin{table}[htbp]\centering\small
+\caption{Completion of the stationary catalog and of its minima.
+The columns give the smallest start count attaining 95\% coverage
+probability and the mean number of merit evaluations to completion.
+A dash indicates a missing target in the full design.}
+\label{tab:cover-time}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+ & & \multicolumn{2}{c}{All stationary pairs} & \multicolumn{2}{c}{All local minima} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Family & Merit & Starts & Calls & Starts & Calls \\
+\midrule
+Affine & SC--SDG & 128 & 4,318 & 124 & 3,214 \\
+ & Proximal residual & 153 & 4,686 & 43 & 902 \\
+ & KKT residual & 153 & 5,042 & 153 & 4,266 \\
+Box & SC--SDG & 254 & 4,355 & 160 & 1,867 \\
+ & Proximal residual & --- & --- & 85 & 732 \\
+ & Natural KKT residual & --- & --- & 230 & 1,969 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The cost of a start can depend on its outcome. Let $c_i$ count the
+joint value and gradient calls for start $i$ and $F_{R,-i}$ denote
+\eqref{eq:cover-law} with that start removed. Given that $i$ is in
+position $k+1$, its predecessors form a uniform $k$-subset of the
+remaining starts. We incur $c_i$ exactly when those predecessors
+miss a target. For reachable $R$ the expected work is therefore
+\[
+ \mathbb E W_R=\sum_{i=1}^N c_i
+ \left(1-\frac1N\sum_{k=0}^{N-1}F_{R,-i}(k)\right).
+\]
+One call can entail different inner calculations across merits.
+The stopping index uses the known catalog and measures search efficiency
+retrospectively.
+
+At 128 starts SC--SDG covers the whole box catalog with probability
+0.00179. Each of its five singleton branches requires one particular
+start. For the eight minima the proximal residual reaches 0.9979 and
+SC--SDG reaches 0.8315. On the affine example the proximal residual
+also reaches both minima earlier, even though SC--SDG needs fewer
+starts to reach the entire catalog with probability 0.95
+(\cref{tab:cover-time}). The ranking thus depends on whether the
+application calls for a set of candidate minima or the full stationary
+structure.
+
 \subsection{Distinguishing the recovered candidates}
 \label{subsec:experiments-escape}
 
 \subsubsection{Exact escape radii on the box problem}
 
-We now assess the exact analytic representatives of the matched box
-branches, not the floating-point endpoints themselves.  The radii below
-are properties of these catalog points.  Descent from an approximate
-endpoint rejects only that endpoint; a small matching distance does not
-transfer the conclusion to its analytic branch.  For example, for
+We evaluate escape radii at the analytic representatives of the
+matched box branches. A descent step from an approximate endpoint
+rejects only that endpoint. Even arbitrarily small perturbations
+can change the radius discontinuously.  For example, for
 \(f(t)=t^2\), the exact minimum \(0\) has infinite escape radius, while
 every nonzero nearby point has radius zero.
 For \(\lambda=1/3\), the hard-constrained proximal map is
@@ -412,18 +475,26 @@ The direct, envelope, and polished decreases in
 direction.  Their positive sign follows from
 \cref{eq:hessian-flat-direct-drop} and proximal optimality, independently
 of the plotted floating-point values.  Values below
-\(100\epsilon_{\rm mach}(1+|q_3(e_1)|)\) are omitted as a reporting convention,
-not as an error certificate.
+\(100\epsilon_{\rm mach}(1+|q_3(e_1)|)\) are omitted from the logarithmic plot.
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.72\textwidth]{../experiments/results/figures/experiment_high_order_escape.pdf}
+  \includegraphics[width=0.83\textwidth]{../experiments/results/figures/experiment_high_order_escape.pdf}
   \caption{Direct, envelope, and polished decreases along
   \(z=(1-\delta)e_1\), with \(\lambda=1/8\).
-  The base point has zero gradient and Hessian.  Curves are pathwise
-  witnesses, not optimized full-ball values.}
+  The base point has zero gradient and Hessian.  Each curve follows the prescribed radial path.}
   \label{fig:experiment-high-order-escape}
 \end{figure}
 
-Along the analytically supplied direction, proximal escape detects
-nonminimality despite a vanishing Hessian.
+The curves nearly coincide at small radii because the first gain
+from polishing is of fourth order. The implicit function theorem at
+\((t,\delta)=(1,0)\) in \eqref{eq:hessian-flat-prox-root} gives
+\(t_\delta=1-\delta-3\delta^2+O(\delta^3)\).
+Substitution into \eqref{eq:radial-stable-decreases} yields
+\[
+ \Delta_D=8\delta^3-12\delta^4+O(\delta^5),\qquad
+ \Delta_E-\Delta_D=36\delta^4+O(\delta^5),\qquad
+ \Delta_P-\Delta_D=72\delta^4+O(\delta^5).
+\]
+The cubic term already supplies a descent witness. The proximal step
+improves its value while preserving the leading decay rate.

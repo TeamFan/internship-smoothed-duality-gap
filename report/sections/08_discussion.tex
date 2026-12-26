@@ -13,18 +13,30 @@ produced by a nonglobal local inner solution.  The stronger zero
 interpretation of the global augmented-Lagrangian gap requires a global
 nonconvex value problem.
 
-For post-KKT assessment, proximal escape uses a second safe construction: the
-hard-constrained proximal map of \(f+\ind_{\Cset}\), distinct from the
-Lagrangian proximal comparison in the SDG.  Its ideal radius is infinite at a
-global minimizer, finite and positive at a nonglobal local minimizer, and zero
-at a point that is not locally minimizing.  Complete stationary catalogs
-assess branch recovery, the separable box problem verifies the radius
-trichotomy, and the Hessian-flat illustration shows that realized value decrease
-can reject stationary points with vanishing gradient and Hessian.
+The stationary catalog provides a way to choose a merit for a specific
+search objective. For the box problem, 85 starts suffice for the proximal
+residual to cover the eight local minima with probability 0.95 in the
+permutation experiment. SC--SDG needs 160. For complete stationary
+coverage, only SC--SDG reaches every target and its 95\% count rises to
+254. The rarest saddle branches account for much of the extra work.
+For problems without a known catalog, the distribution of repeated
+matches can identify frequently visited branches, while the number of
+unseen branches remains unknown.
 
-The conclusions assume global \(\rho\)-weak convexity, affine constraints, and
-reliable evaluation of the relevant safe proximal subproblems.  Computing
-\(\beta_{\crit}(x,y)\) remains a global problem.  The finite rule in
-\Cref{alg:safe-finite-escape} accepts a verified lower feasible value as a
-rejection certificate and records every other finite-search outcome as
-unresolved.
+Proximal escape tests a different property of a recovered point. Its
+inner problem uses the hard-constrained proximal map of
+\(f+\ind_{\Cset}\). The ideal radius is infinite at a global minimizer,
+finite and positive at a nonglobal local minimizer, and zero at a
+point that fails local minimality. On the separable box the exact
+radii give this classification branch by branch. The Hessian-flat
+example illustrates a case where even the sign of the first nonzero
+decrease is invisible to a second-order test.
+
+Global \(\rho\)-weak convexity and affine constraints make the two
+strongly convex proximal computations available. Evaluating
+\(\beta_{\crit}(x,y)\) can still require global nonconvex optimization.
+For a finite perturbation budget, \cref{alg:safe-finite-escape} uses
+the objective at a feasible point as the final comparison. A verified
+lower value certifies rejection. Otherwise the search leaves the
+classification open. This distinction matters near a stationary catalog
+point, where a small endpoint error can change its escape radius.
