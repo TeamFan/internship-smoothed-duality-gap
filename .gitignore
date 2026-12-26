@@ -18,3 +18,8 @@ experiments/results_local/
 *.bbl
 *.blg
 build/
+
+# Local raster exports of the vector figures
+/experiments/results/figures/*.png
+/report/figures/*.png
+!/report/figures/sdg_decomposition_schematic.png
