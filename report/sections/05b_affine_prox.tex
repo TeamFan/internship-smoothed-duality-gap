@@ -298,8 +298,7 @@ bound records the effect of an inexact inner solve.
 The residual here includes the constraint normal cone.  In particular,
 the hypothesis requires a feasible inner point; a small dual-root
 feasibility residual alone is not this bound.  A fixed inner tolerance
-permits an additive error in descent, rather than the exact monotonicity
-of \cref{eq:outer-pg-descent}.
+introduces an additive error into the descent bound in \cref{eq:outer-pg-descent}.
 
 At a KKT candidate, \(P_\lambda^{\Cset}(x)=x\), so initialization at
 \(d_0=0\) would leave the iteration at zero.  Nonzero initial perturbations,

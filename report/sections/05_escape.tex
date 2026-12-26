@@ -407,6 +407,15 @@ hard local ball in \cref{eq:direct-drop} by a quadratic penalty on distance
 outside that ball.  The representation is exact, although the resulting
 global outer problem remains generally nonconvex.
 
-Evaluating this envelope requires a constrained proximal point.  We first
-describe two ways to obtain it, then combine these evaluations with a
-projected search and a finite rejection test.
+One can also recover a feasible search direction from a trial point on
+the right of \eqref{eq:soft-ball}. For \(u\ne x\), take
+\[
+ d_u=\min\{1,\delta/\norm{u-x}\}(u-x)
+\]
+and put \(d_x=0\). If the penalized value at \(u\) is below \(f(x)\), then
+\(\Moreau_\lambda^{\Cset}(x+d_u)<f(x)\), because \(u\) is an admissible
+competitor at that center. The proximal image has objective no larger
+than the envelope and thus supplies a rejection witness. Conversely, any
+center with envelope below \(f(x)\) gives a point on the right with lower
+penalized value by taking its proximal image. These implications concern
+strict decrease and require no global solution of the outer problem.

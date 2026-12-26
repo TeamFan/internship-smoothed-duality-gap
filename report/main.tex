@@ -6,7 +6,7 @@
 \usepackage[english]{babel}
 \usepackage{lmodern}
 \usepackage{microtype}
-\usepackage[a4paper,margin=28mm,headheight=14pt]{geometry}
+\usepackage[a4paper,margin=28mm,bottom=26mm,headheight=14pt]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools,bm}
 \usepackage{booktabs,tabularx,array,multirow}
 \usepackage{graphicx}
@@ -123,40 +123,37 @@
 \DeclareMathOperator{\dom}{dom}
 
 \begin{document}
-\hypersetup{pageanchor=false}
 
-\begin{titlepage}
-  \centering
-  \vspace*{1.2cm}
-  {\Large Universit\'e Paris-Saclay\par}
-  \vspace{0.25cm}
-  {\large Master 2 Optimisation\par}
-  \vspace{1.8cm}
+\pagenumbering{roman}
+\thispagestyle{empty}
+\begin{center}
+  {\large Universit\'e Paris-Saclay \textperiodcentered{} Master 2 Optimisation\par}
+  \medskip
+  {\large Internship report \textperiodcentered{} 2025--2026\par}
+  \vspace{1.0cm}
   {\huge\bfseries Smoothed Duality Gaps Beyond Convexity\par}
-  \vspace{0.35cm}
+  \vspace{0.25cm}
   {\Large KKT Detection, Pointwise Smoothing Thresholds,\\
   and Proximal Escape under Affine Constraints\par}
-  \vspace{1.7cm}
-  {\Large\bfseries Internship report\par}
-  \vspace{0.45cm}
-  {\large Xiangyu Luo\par}
-  \vfill
+  \vspace{0.58cm}
+  {\Large\bfseries Xiangyu Luo\par}
+  \vspace{0.48cm}
+  \renewcommand{\arraystretch}{1.18}
   \begin{tabular}{@{}ll@{}}
-    Host institution: & T\'el\'ecom Paris, LTCI (S2A/IDS)\\
-    Internship supervisor: & Olivier Fercoq (T\'el\'ecom Paris, LTCI)\\
-    Academic advisor: & Quentin M\'erigot (Universit\'e Paris-Saclay, LMO)\\
-    Internship period: & 1 April--30 September 2026\\
-    Academic year: & 2025--2026
+    Host institution & T\'el\'ecom Paris, LTCI (S2A/IDS)\\
+    Internship supervisor & Olivier Fercoq (T\'el\'ecom Paris, LTCI)\\
+    Academic advisor & Quentin M\'erigot (Universit\'e Paris-Saclay, LMO)\\
+    Internship period & 1 April--30 September 2026
   \end{tabular}
-  \vfill
-\end{titlepage}
-
-\hypersetup{pageanchor=true}
-\pagenumbering{roman}
+\end{center}
+\medskip
 \input{sections/00_abstract}
 \clearpage
-\setcounter{tocdepth}{2}
+\begingroup
+\small
+\setcounter{tocdepth}{3}
 \tableofcontents
+\endgroup
 \clearpage
 \pagenumbering{arabic}
 

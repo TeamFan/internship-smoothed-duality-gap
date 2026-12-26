@@ -204,8 +204,8 @@ the converse existence of a multiplier.
 The lower model in \cref{eq:weak-convex-lower} uses the same global
 quadratic support that governs an exact nonconvex SDG value.  The appropriate
 pointwise object is the \emph{level-proximal subdifferential} introduced by
-\citet[Definition~3.2]{WangWang2024}.  We parameterize it by curvature rather
-than proximal stepsize: \(\beta=1/\lambda\) for \(\beta>0\).  At
+\citet[Definition~3.2]{WangWang2024}.  We use the curvature \(\beta=1/\lambda\)
+for positive proximal stepsizes \(\lambda\).  At
 \(\beta=0\), we use the global affine-support endpoint identified in
 \citet[Proposition~3.6(v)]{WangWang2024}.
 
@@ -410,7 +410,9 @@ functions have also been developed for nonconvex constrained problems through
 weak conjugacy and augmented Lagrangians
 \citep{YalcinKasimbeyli2020}.  In the present weakly convex setting, however,
 the inner comparison in \cref{eq:sdg-definition} is global.  Local
-stationarity alone therefore cannot characterize its zero set.  The
-decomposition in the next section exposes the corresponding global support
+stationarity alone therefore cannot characterize its zero set.  For instance, taking \(u=x\) and \(v=y+(Ax-b)/\beta_y\)
+already gives the lower bound \(\norm{Ax-b}^2/(2\beta_y)\). At a feasible
+center this bound is zero regardless of the value of the primal comparison.
+The decomposition in the next section exposes the corresponding global support
 condition and brings the level-proximal calculus of
 \cref{eq:level-prox,eq:level-prox-resolvent} into the SDG analysis.

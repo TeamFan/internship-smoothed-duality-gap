@@ -1,47 +1,35 @@
 \section*{Abstract}
 \addcontentsline{toc}{section}{Abstract}
+A zero smoothed duality gap can certify stationarity at a saddle of a
+nonconvex objective. We characterize what this certificate measures and
+ask which stationary candidates can be ruled out by a feasible decrease.
 
-Smoothed duality gaps provide computable merit functions in convex primal--dual
-optimization.  We study their self-centered form for a
-\(\rho\)-weakly convex objective under affine constraints.  If
-\(\beta_x>\rho\) and \(\beta_y>0\), its zero set is exactly the
-Karush--Kuhn--Tucker (KKT) set, while the gap controls feasibility and a
-Lagrangian proximal fixed-point residual.  For arbitrary positive smoothing, the
-level-proximal subdifferential characterizes the zero set.  Its pointwise
-threshold is the least curvature globally supporting the Lagrangian at the
-given pair; at a KKT pair it is bounded by \(\rho\), but may be smaller and
-branch-dependent.  Quartic examples show that below the safe threshold,
-evaluating the value-defined gap requires a global inner proximal value: a
-center-initialized local solver may return a false zero.
+For a proper lower semicontinuous \(\rho\)-weakly convex function subject
+to affine equalities, the self-centered gap vanishes precisely at the
+Karush--Kuhn--Tucker (KKT) pairs when \(\beta_x>\rho\) and \(\beta_y>0\).
+Its value controls both infeasibility and a proximal fixed-point residual.
+At an arbitrary positive primal curvature, a feasible pair gives zero gap
+exactly when the curvature reaches the least value supporting the fixed
+Lagrangian globally at the current point. This threshold can differ between
+KKT branches. A quartic example shows how a local inner solve initialized
+at the center can return a false zero.
 
-For comparison, a zero global augmented-Lagrangian gap identifies a primal
-global minimizer and an augmented-dual maximizer, but evaluating it retains a
-global nonconvex inner minimization.  We therefore propose a one-sided test
-using a different object, the hard-constrained safe proximal map
-\(P_\lambda^{\Cset}\).  A feasible perturbation is followed by proximal
-polishing; strict objective decrease rejects global optimality.  Under the
-stated assumptions, the escape radius distinguishes global minimizers,
-nonglobal local minimizers, and points that are not local minimizers.
+To assess a KKT pair, we perturb the proximal center in a feasible direction
+and minimize a strongly convex proximal model over the affine set. A lower
+objective value at the resulting point rules out global optimality. The
+infimum of successful perturbation radii is zero at a point that fails
+local minimality, positive and finite at a nonglobal local minimum and
+infinite at a global minimum. A finite search certifies rejection whenever
+it produces a lower feasible value.
 
-Experiments with complete analytic stationary catalogs compare the
-self-centered SDG, a Lagrangian proximal fixed-point residual, and a KKT
-residual as root-discovery objectives.  In the recorded \(256\)-start
-scrambled-Sobol' run on a separable weakly convex box problem, the SDG
-recovered all \(27\) analytic KKT branches; exact proximal-escape calculations
-then reject the exact representatives of all nonglobal branches.
-In the recorded shrinking-radius study,
-a degenerate radial example retains positive escape witnesses despite
-vanishing gradient and Hessian, while a flat global-minimum control
-analytically excludes any valid rejection witness.
+On a separable box problem, the gap search finds all \(27\) stationary
+branches from \(256\) common starts. For a uniform subset of \(128\)
+of these starts, expected coverage is \(22.21\) branches for the gap,
+\(9.00\) for the proximal residual and \(10.87\) for the natural KKT
+residual. Five branches have just one successful gap search each. All
+three methods recover the eight local minima at the full budget. The
+difference in coverage comes from their ability to locate saddles.
 
-Restricting the box experiment to uniformly chosen subsets of 128 starts
-gives expected coverage of 22.21 roots for the self-centered gap, 9.00 for
-the proximal residual and 10.87 for the natural KKT residual. Five branches
-account for one successful gap search each. The distinction between finding
-a stationary point and exploring the stationary set is therefore material
-even when all methods recover every local minimum.
-
-\vspace{0.7em}
-\noindent\textbf{Keywords:} weak convexity; smoothed duality gap;
-level-proximal subdifferential; KKT conditions; affine constraints;
-optimality rejection.
+\medskip
+\noindent\textbf{Keywords}\quad weak convexity, smoothed duality gap,
+level-proximal subdifferential, affine constraints, proximal escape
