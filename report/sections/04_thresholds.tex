@@ -458,18 +458,14 @@ thresholds in panel~(a) with this inner-solver failure in panel~(b).
   \label{fig:threshold-diagnostics}
 \end{figure}
 
-These examples leave a different question after KKT detection: can a
-stationary candidate be rejected using a feasible point of lower objective
-value?  Reducing \(\beta_x\) does not answer this question.  A positive gap
-then detects failure of a global quadratic support for the all-space
-Lagrangian, which can occur even at a constrained global minimizer.
-Moreover, evaluating that gap below the safe regime may require a nonconvex
-global inner solve.
+A constrained global minimizer can fail to support its Lagrangian
+away from the affine set. A positive gap at small \(\beta_x\) therefore
+gives no feasible descent witness by itself. Computing it may also require
+a global nonconvex inner solve.
 
-Instead, we keep proximal subproblems in the strongly convex regime and
-change what they compare.  In \cref{sec:escape}, the candidate \(x\) is held
-fixed, the center is perturbed along the feasible set, and the distinct map
-\(P_\lambda^{\Cset}\) imposes the affine constraint inside each proximal
-subproblem.  Its output can therefore be compared directly with \(f(x)\).
+In \cref{sec:escape}, the comparison takes place entirely on the affine
+set. We fix the curvature in the strongly convex regime, perturb the
+center along the nullspace, and impose feasibility in the proximal
+subproblem. Its output can be compared directly with \(f(x)\).
 The resulting escape radius measures the perturbation needed to obtain
 feasible descent. The curvature stays fixed throughout that search.

@@ -223,8 +223,8 @@ for positive proximal stepsizes \(\lambda\).  At
   \end{equation}
 \end{definition}
 
-Unlike the classical proximal subdifferential, which requires a quadratic
-support inequality only locally, \cref{eq:level-prox} is global.  Increasing
+Classical proximal subgradients require the inequality near \(x\).
+In \cref{eq:level-prox} it must hold on the entire domain. Increasing
 \(\beta\) weakens the support inequality, and hence
 \begin{equation}
   0\le\beta_1\le\beta_2
@@ -305,8 +305,7 @@ For a proper lower-semicontinuous function \(h\), let
   \label{eq:level-prox-resolvent}
 \end{equation}
 which is the level-proximal resolvent relation of
-\citet[Proposition~3.4(ii)]{WangWang2024}.  Unlike a
-first-order optimality condition, \cref{eq:level-prox-resolvent}
+\citet[Proposition~3.4(ii)]{WangWang2024}.  This equivalence
 characterizes a global proximal minimizer even when the proximal objective is
 nonconvex.
 

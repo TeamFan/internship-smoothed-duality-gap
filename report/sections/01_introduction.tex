@@ -1,16 +1,13 @@
 \section{Introduction}
 \label{sec:introduction}
 
-A convergence theorem describes the limiting behavior of an infinite
-sequence, whereas a numerical method must stop at a finite iterate and decide
-what that iterate certifies.  The choice of stopping quantity is therefore
-part of the mathematical meaning of an algorithm.  The objective error
-\(f(x)-f^\star\), where \(f^\star\) is the optimal value, answers the desired
-question directly but is not generally computable.  A
-Karush--Kuhn--Tucker (KKT) residual is usually
-computable, but its interpretation changes with the geometry of the problem:
-in convex optimization it is an optimality residual, while in nonconvex
-optimization it is only a stationarity residual.
+At a finite iterate, a stopping rule must relate a computable quantity to
+the property of interest. Objective error \(f(x)-f^\star\) measures global
+suboptimality, but evaluating it requires the optimal value \(f^\star\).
+The Karush--Kuhn--Tucker (KKT) conditions use first-order information at
+the current point. A KKT pair certifies global optimality for a convex
+objective with affine constraints. For a nonconvex objective the same
+conditions can hold at a local maximum or a saddle.
 
 For a convex--concave saddle problem, the primal--dual gap avoids this
 ambiguity.  It is nonnegative and vanishes exactly at a saddle point, thereby
@@ -82,13 +79,9 @@ convexity is therefore a useful intermediate regime: it is broad enough to
 contain genuine nonconvexity, yet a proximal term with curvature larger than
 \(\rho\) makes the regularized subproblem strongly convex.
 
-Affine constraints retain the essential primal--dual difficulty while
-keeping the geometry transparent.  They introduce feasibility, multipliers,
-and tangent and normal directions, but they also permit an exact nullspace
-description of feasible perturbations and a dual-root representation of the
-constrained proximal map.  Problem~\eqref{eq:main-problem} is consequently a
-controlled setting in which both the meaning of the SDG and the cost of
-evaluating the proximal objects behind it can be studied.  We write its
+The nullspace of \(A\) describes all feasible displacements. A dual
+multiplier, when it exists, gives a second way to evaluate the constrained
+proximal map. We write the
 ordinary Lagrangian as
 \(\Lagr(x,y):=f(x)+\ip{y}{Ax-b}\), with multiplier \(y\in\R^m\).
 
@@ -129,23 +122,14 @@ a generally nonconvex augmented Lagrangian and an attaining multiplier.  This
 leads to the intermediate question whether the hard-constrained safe prox can
 provide one-sided information beyond KKT without solving that global problem.
 
-The analysis is organized around three precise questions.  First, which
-variational condition is equivalent to zero SDG at arbitrary positive
-smoothing, and how does it simplify in the uniform regime
-\(\beta_x>\rho\)?  This question also asks for the least curvature required
-at one fixed KKT pair.  Second, once a stationary candidate has been found,
-can the hard-constrained safe proximal map exhibit a feasible point with
-strictly lower objective value, including when a reduced-Hessian test is
-inconclusive, and at what perturbation scale?  Third, on problems with
-complete analytic stationary catalogs, how do the SDG, Lagrangian proximal
-fixed-point residual, and KKT residual recover KKT branches, and how does
-proximal escape classify the recovered candidates?  These questions
-separate three notions that coincide in convex theory:
-\[
-  \text{first-order stationarity},\qquad
-  \text{local minimality},\qquad
-  \text{global optimality}.
-\]
+For a convex objective, a local minimum on the affine set is global.
+A multiplier also exists at each minimum if the affine set meets the
+relative interior of the domain. Weak convexity leaves open both the
+type of a stationary point and the range of smoothing parameters for
+which it gives zero gap. We therefore separate the search for KKT
+pairs from the test for feasible decrease. The numerical comparison
+uses problems with known stationary points so that it can measure both
+the number of branches found and the number of minima among them.
 
 \subsection{Main results}
 \label{subsec:main-results}
@@ -210,9 +194,9 @@ determines when a given center globally minimizes its own proximal model.
 The variational object connecting the SDG zero set with global proximal
 support is the level-proximal subdifferential.  It represents proximal maps of
 possibly nonconvex functions as resolvents without restricting the function
-to the hypoconvex case \cite{WangWang2024}.  Unlike a local proximal
-subdifferential, it imposes a quadratic support inequality against every
-comparison point, precisely matching the global inner infimum in the SDG.
+to the hypoconvex case \cite{WangWang2024}.  Its support inequality applies
+to every comparison point, which allows us to take the global inner
+infimum in the SDG.
 This supplies the pointwise language for the zero-set and threshold results.
 
 Negative reduced-Hessian curvature is the classical local signature of a

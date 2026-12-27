@@ -358,9 +358,10 @@ unconstrained prox then gives the initial residual bound
 
 \begin{remark}[Scope of the residual bound]
   Equation~\eqref{eq:warm-residual-bound} controls the initial residual.
-  Distance to a selected multiplier additionally requires metric regularity
-  or strong monotonicity because multipliers may be nonunique and nonsmooth
-  proximal maps may generate an interval of dual roots.
+  If two multipliers
+have vanishing residual, their distance can still be positive. A residual
+bound for the distance to the solution set would require an error bound
+for the root map. The primal proximal point is unique in either case.
 \end{remark}
 
 The same potential supplies a safeguard for a basic root iteration.  Let
@@ -390,11 +391,43 @@ If
   \norm{H_z(w)}=\norm{A\widetilde p-b}
   \label{eq:dual-feasibility-residual}
 \end{equation}
-is exactly the affine feasibility residual of the shifted unconstrained
-proximal point.  Together with descent of \(\Psi_z\), it is a natural stopping
-diagnostic.  Translating it into objective-value accuracy additionally
-requires control of the dual-root error and of any inexact unconstrained prox
-computation.
+measures affine infeasibility. To control the value of the proximal
+problem, pair the dual iterate with a feasible point. For any
+\(u\in\Cset\cap\dom f\) define
+\[
+  \ell_z(w)=\frac{\norm z^2/2-\Psi_z(w)}{\lambda},
+  \qquad \Delta_z(u,w)=Q_z(u)-\ell_z(w).
+\]
+Indeed, \(\ell_z(w)\) is the infimum over \(v\in\R^n\) of
+\[
+ f(v)+\frac{\norm{v-z}^2}{2\lambda}
+      -\frac{\ip{w}{Av-b}}{\lambda}.
+\]
+Expanding the square gives the conjugate formula above, and the
+minimizer is \(\widetilde p\). Substituting a feasible \(v\) cancels the
+multiplier term. Thus \(\ell_z(w)\le\Moreau_\lambda^{\Cset}(z)\le Q_z(u)\),
+with equality throughout for a root and its proximal image.
+If the unconstrained minimizer is approximate and its subgradient
+residual for this scaled objective is at most \(\varepsilon\), subtracting
+\(\varepsilon^2/(2\mu_\lambda)\) from its computed objective gives a valid
+lower bound by strong convexity. That bound can replace \(\ell_z(w)\)
+in \(\Delta_z\).
+
+Writing \(p=P_\lambda^{\Cset}(z)\), strong convexity of \(Q_z\) gives
+\[
+ \frac{\mu_\lambda}{2}\norm{u-p}^2
+ \le Q_z(u)-Q_z(p)\le\Delta_z(u,w).
+\]
+Consequently, with \(e=\sqrt{2\Delta_z(u,w)/\mu_\lambda}\), the reverse
+triangle inequality yields
+\begin{equation}
+ f(p)=Q_z(p)-\frac{\norm{p-z}^2}{2\lambda}
+ \le Q_z(u)-\frac{(\norm{u-z}-e)_+^2}{2\lambda}.
+ \label{eq:dual-polished-bound}
+\end{equation}
+A strict upper bound below \(f(x)\) certifies decrease at the exact
+proximal image. This test needs no estimate of the distance to a particular
+dual root.
 
 \subsubsection{Finite rejection certificates}
 
@@ -436,13 +469,11 @@ enclosures are available, the test is
 for a certified feasible \(u\).  A small floating-point feasibility
 residual alone does not establish the existence of such a feasible witness.
 
-An inexact nullspace computation may still return an explicitly feasible
-point \(u=x+Nq\).  A certified inequality \(f(u)<f(x)\) then gives a direct
-rejection witness independently of reduced-proximal optimality; identifying
-it with the sampled proximal value in \cref{eq:finite-escape} additionally
-requires inner optimality.  A dual iterate with \(H_z(w)\ne0\) is infeasible,
-so its objective value becomes admissible only after obtaining a certified
-feasible point or a problem-specific error enclosure.
+For a verified nullspace basis \(N\), any point \(u=x+Nq\) in the
+domain is feasible. A strict decrease at \(u\) already rules out
+global optimality. To certify decrease at a prescribed proximal image,
+one can use \cref{eq:dual-polished-bound}. A dual iterate on its own
+may yield an infeasible point with a deceptively low objective.
 \Cref{alg:safe-finite-escape} summarizes the decision logic.
 
 \begin{algorithm}[htbp]
@@ -452,16 +483,17 @@ feasible point or a problem-specific error enclosure.
     \Require KKT candidate \(x\in\Cset\); parameter
       \(\lambda>0\) with \(\lambda\rho<1\); radius \(\delta>0\); finite set
       \(\mathcal D\subset\Tspace\cap B_\delta(0)\)
-    \Ensure \textsc{rejected} with a feasible witness, or
+    \Ensure \textsc{rejected} with a witness or a proof of proximal decrease, or
       \textsc{unresolved}
     \For{\(d\in\mathcal D\)}
       \State \(z\gets x+d\)
       \State attempt to compute \(P_\lambda^{\Cset}(z)\) by
         \cref{eq:nullspace-prox} or by a certified root of
         \cref{eq:dual-root}
-      \If{the inner computation certifies a point \(u\in\Cset\) and
-          \(f(u)<f(x)\)}
+      \If{a feasible \(u\) satisfies a verified \(f(u)<f(x)\)}
         \State \Return \textsc{rejected} with witness \(u\)
+      \ElsIf{the upper bound in \cref{eq:dual-polished-bound} is below \(f(x)\)}
+        \State \Return \textsc{rejected} with a certificate for \(P_\lambda^{\Cset}(z)\)
       \EndIf
     \EndFor
     \State \Return \textsc{unresolved}
@@ -471,10 +503,10 @@ feasible point or a problem-specific error enclosure.
 
 Directional coverage remains a limitation in high dimension.  If an escape
 cone has relative spherical measure \(p\), then \(N\) independent uniform
-directions hit it with probability \(1-(1-p)^N\).  Narrow cones can have
-rapidly vanishing \(p\) as the tangent dimension grows.  Adaptive directions,
-structured subspace searches, or problem-specific deterministic directions
-are therefore needed as the tangent dimension grows.
+directions hit it with probability \(1-(1-p)^N\).  For a miss probability at most \(\xi\in(0,1)\) and \(0<p<1\), the required
+count is \(\lceil\log(\xi)/\log(1-p)\rceil\). It grows as
+\(\log(1/\xi)/p\) when \(p\) tends to zero, which motivates the use
+of problem-specific search directions for narrow cones.
 
 Replacing \(Au=b\) in \cref{eq:cprox} by a penalty
 \(\gamma\norm{Au-b}^2/2\) produces a different problem for every finite

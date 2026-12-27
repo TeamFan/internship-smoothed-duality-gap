@@ -216,10 +216,9 @@ Writing \(p=p_{\beta_x}(x,y)\), the value formula
   \end{split}
   \label{eq:safe-sdg-prox-formula}
 \end{equation}
-Thus one safe SDG evaluation requires one globally well-posed Lagrangian
-proximal problem; neither an optimal primal point nor the value \(f^\star\) is
-an input.  Its evaluation cost is determined by this strongly convex inner
-solve.
+Computing the gap thus requires one strongly convex inner solve and
+an evaluation of the feasibility residual. Both use only the current
+pair and problem data.
 
 \begin{theorem}[Safe-regime KKT equivalence and residual bound]
   \label{thm:safe-zero-set}
@@ -493,10 +492,10 @@ regularity is not needed for the nonsmooth zero-set theorem.
   from continuity of \(\nabla f\) and of the safe proximal map.
 \end{proof}
 
-The box-constrained benchmark uses an extended-valued objective, so its
-smooth search objective is obtained by extending the SDG off the box rather
-than by differentiating the indicator.  The following proposition records
-the precise extension used in \cref{sec:experiments}.
+For the box benchmark, \(f\) includes an indicator. The search uses a
+smooth function that agrees with the SDG on the box. Extending the
+outer objective to the ambient space leaves the inner minimization
+constrained, as the following calculation shows.
 
 \begin{proposition}[Smooth finite extension for a convex side set]
   \label{prop:finite-box-sdg-extension}

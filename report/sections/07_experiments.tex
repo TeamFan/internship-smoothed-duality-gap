@@ -13,7 +13,7 @@ to be checked without relying on an outer numerical optimizer.
 
 \subsubsection{Test problems}
 
-The affine rank-one problem has a smooth objective and isolated KKT pairs:
+The first problem approximates a matrix by a rank-one factor with a prescribed component.
 \begin{equation}
   \min_{v_1^\top x=c} f(x)=\frac14\norm{xx^\top-M}_F^2,
   \qquad
@@ -24,7 +24,7 @@ The affine rank-one problem has a smooth objective and isolated KKT pairs:
 where \(V=[v_1,\ldots,v_8]\) is orthogonal and
 \(d_i=4-(i-1)/2\).  In the eigenbasis, stationarity in a free coordinate
 requires \((\norm{x}^2-d_j)x_j=0\).  Since the eigenvalues are distinct,
-at most one free coordinate is nonzero.  The complete catalog is therefore
+at most one free coordinate is nonzero.  The resulting catalog consists of
 \begin{equation}
   \begin{aligned}
     x_0&=cv_1,
@@ -98,7 +98,7 @@ For the rank-one objective,
 \(\nabla^2f(x)=2xx^\top+\norm{x}^2I-M\succeq-4I\);
 we use \(\rho=4\) and \(\beta_x=5\).  With
 \(z=x-\beta_x^{-1}yv_1\), \(\widehat z=V^\top z\), and
-\(\widehat p=V^\top p(x,y)\), its evaluation reduces to
+\(\widehat p=V^\top p(x,y)\), the proximal first-order condition in eigenvector coordinates gives, for \(s=\norm p^2\),
 \begin{equation}
   \sum_{i=1}^8
     \left(\frac{\beta_x\widehat z_i}{\beta_x+s-d_i}\right)^2-s=0,
@@ -143,8 +143,7 @@ stationarity residual is replaced by the natural mapping
 \]
 The self-centered SDG (SC-SDG) uses the smooth finite extension in
 \Cref{prop:finite-box-sdg-extension}, minimized over
-\(x\in B\), \(y\in\R\).  The primal variables stay in the box and the multiplier ranges over the real line.
-All three merits have the same KKT
+\(x\in B\), \(y\in\R\).  All three merits have the same KKT
 zero set. The comparison measures how readily local minimization reaches
 different parts of that set.
 

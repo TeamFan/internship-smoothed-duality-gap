@@ -1,6 +1,6 @@
 # Smoothed duality gaps beyond convexity
 
-[Read PDF](https://teamfan.github.io/internship-smoothed-duality-gap/smoothed-duality-gaps.pdf) · [GitHub](report/main.pdf) · [LaTeX](report/main.tex) · [References](report/references.bib) · [Experiments](experiments/) · [Citation](CITATION.cff)
+[Read PDF](https://teamfan.github.io/internship-smoothed-duality-gap/smoothed-duality-gaps.pdf) · [GitHub](report/main.pdf) · [LaTeX](report/main.tex) · [References](report/references.bib) · [Experiments](experiments/)
 
 My M2 internship at Télécom Paris, LTCI, focused on the zeros of the
 smoothed duality gap for weakly convex objectives. Olivier Fercoq

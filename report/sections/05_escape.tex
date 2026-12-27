@@ -1,12 +1,11 @@
 \section{Proximal-escape radii under affine constraints}
 \label{sec:escape}
 
-After the SDG identifies a KKT candidate, proximal escape turns to a second
-safe proximal construction: the hard-constrained proximal map of
-\(f+\ind_{\Cset}\).  Its outputs are feasible by construction, unlike the
-Lagrangian proximal comparison defining the SDG.  The escape radius measures
-the center-perturbation scale at which proximal polishing produces a strictly
-lower objective value.
+For a KKT candidate \(x\), the Lagrangian proximal map returns \(x\) at
+the corresponding unperturbed center. To look for a lower feasible
+value, we use the proximal map of \(f+\ind_{\Cset}\) and vary its center.
+The smallest scale at which this search succeeds determines the
+escape radius.
 
 \subsection{Classification by the escape radius}
 \label{subsec:escape-profile}
@@ -51,13 +50,6 @@ admissible centers grows with the radius.
   \end{equation}
   with the convention \(\inf\varnothing=+\infty\).
 \end{definition}
-
-When \(r_{\lambda}^{\mathrm{esc}}(x)=0\), arbitrarily small center
-perturbations yield a lower polished value.  A finite positive radius gives a
-positive neighborhood \(0<\delta<r_{\lambda}^{\mathrm{esc}}(x)\) on which the
-polished decrease is zero, followed by positive decrease at every larger
-radius.  An infinite radius means that no feasible center produces a lower
-proximal output.
 
 Monotonicity makes the threshold interpretation precise.  If
 \(r=r_{\lambda}^{\mathrm{esc}}(x)\), then
