@@ -189,7 +189,7 @@ the multiplier \(w\) may be nonunique.  The safe weak-convexity condition
 makes the shifted proximal point the unique global solution used by the
 escape certificate.
 
-\subsection{Numerical search and rejection}
+\subsection{Testing candidates by numerical search}
 
 \subsubsection{Projected envelope search}
 
@@ -312,7 +312,7 @@ rejection decision, whereas \cref{eq:outer-pg} supplies trial centers.
 The proximal evaluations use the reductions in \Cref{sec:affine-prox};
 the rejection test below also addresses inexact inner solves.
 
-\subsubsection{Warm starts and dual-root stopping}
+\subsubsection{Inexact solution of the dual root equation}
 
 Let \((x,\phi)\) be a KKT pair of \cref{eq:main-problem}.  At the unperturbed
 center, the exact dual root is

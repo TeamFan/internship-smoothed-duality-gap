@@ -170,7 +170,7 @@ Applying the level-proximal resolvent relation
 Here \(P_{\beta_x^{-1}}\) is allowed to be set-valued.  Thus an arbitrary
 curvature zero requires \(x\) to minimize the proximal model globally.
 
-\subsection{Uniform smoothing and residual estimates}
+\subsection{Residual bounds under uniform smoothing}
 
 The arbitrary-curvature criterion is exact but still involves a global
 quadratic-support condition.  Weak convexity supplies a uniform regime in
@@ -425,7 +425,7 @@ residual.  For an extended-valued box model it therefore includes the normal
 cone of the box together with the gradient of the smooth quadratic part.
 Omitting the normal component could overstate the residual at a bound.
 
-\subsection{Stationary geometry of the SDG}
+\subsection{Stationary points of the smoothed gap}
 \label{subsec:sdg-merit-geometry}
 
 In the safe regime, the SDG is nonnegative and every KKT pair has value zero.
@@ -433,7 +433,7 @@ Thus, if the KKT set is nonempty,
 \begin{equation}
   \argmin_{(x,y)\in\operatorname{dom}f\times\R^m}\G_{\beta_x,\beta_y}(x,y)
   =
-  \left\{(x,y):Ax=b,\ 
+  \left\{(x,y):Ax=b,\
     0\in\partial f(x)+A^\top y\right\},
   \qquad \beta_x>\rho.
   \label{eq:sdg-global-minimizers}

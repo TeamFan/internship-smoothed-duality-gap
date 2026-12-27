@@ -125,7 +125,7 @@ For the box objective \(f=F+\ind_B\), we use
 This map enforces the box but dualizes the equality.  The escape test,
 in contrast, will enforce both constraints in its proximal evaluation.
 
-\subsubsection{Merit comparison and branch coverage}
+\subsubsection{Recovery of stationary branches by merit function}
 
 We compare the SDG with the squared Lagrangian-proximal and KKT residuals:
 \begin{align}
@@ -218,7 +218,7 @@ The proximal residual accepts more endpoints than SC-SDG but finds fewer
 branches. Repeated convergence to the same point accounts for the
 difference.
 
-\paragraph{How many starts are needed?}
+\paragraph{Expected branch coverage at a fixed budget.}
 For a method with $N$ starts let $h_r$ count the accepted endpoints
 matched to branch $r$. A uniform subset of $k$ starts misses that branch
 exactly when all $k$ draws come from its $N-h_r$ misses. Summing the
@@ -226,8 +226,8 @@ inclusion probabilities gives the expected number of distinct roots,
 \[
  \mathbb E D_k=\sum_r\left(1-\frac{\binom{N-h_r}{k}}{\binom Nk}\right).
 \]
-The expectation conditions on the observed design. It requires neither
-independent hits across branches nor a model for optimizer trajectories.
+The expectation is conditional on the recorded starts. Linearity of
+expectation allows the hit events for different branches to be dependent.
 
 \begin{table}[htbp]
 \centering
@@ -256,8 +256,7 @@ particular, the SC--SDG gradient avoids differentiating the clipping
 operation. Affine endpoint acceptance is sensitive to roundoff at start 45,
 whereas the distinct-root counts agree across the recorded platforms.
 
-
-\subsubsection{When does the search reach every target?}
+\subsubsection{Distribution of the number of starts to full coverage}
 
 A design can cover many roots on average while missing one particular
 branch in most subsets. Let $R$ be the set of targets, either the
@@ -322,7 +321,7 @@ starts to reach the entire catalog with probability 0.95
 application calls for a set of candidate minima or the full stationary
 structure.
 
-\subsection{Distinguishing the recovered candidates}
+\subsection{Classification of the recovered candidates}
 \label{subsec:experiments-escape}
 
 \subsubsection{Exact escape radii on the box problem}

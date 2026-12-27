@@ -6,7 +6,7 @@ a fixed KKT pair may require less curvature.  This section gives the exact
 pointwise threshold and separates the value-defined condition from attainment
 or local solution of the inner problem.
 
-\subsection{Support curvature and the exact pointwise threshold}
+\subsection{The threshold at a fixed KKT pair}
 
 The global constant \(\rho\) controls every center and every multiplier, but a
 fixed slope at a fixed point may admit a sharper global quadratic support.
@@ -198,7 +198,7 @@ at the fixed multiplier \(y\).  The uniform constant \(\rho\) is only a worst-ca
 upper bound, and exact evaluation of the pointwise threshold is a global
 supremum over \(u\).
 
-\subsection{Sharp examples and inner-solve requirements}
+\subsection{Global minimization of the inner problem}
 
 Existence of a global proximal minimizer is distinct from convexity of the
 inner model.  A proper lower-semicontinuous function is
@@ -245,7 +245,7 @@ All quartic objectives below are bounded from below, so
 every \(\beta_x>0\).  Consequently, the false-zero phenomenon below arises
 from selection of a nonglobal local branch despite global attainment.
 
-\subsubsection{Sharp quartic threshold examples}
+\subsubsection{Exact thresholds for quartic objectives}
 
 \begin{example}[Double well with a unique feasible point]
   \label{ex:double-well}
@@ -408,7 +408,7 @@ these thresholds does not rank the points by constrained optimality.
   \label{fig:affine-quartic-geometry}
 \end{figure}
 
-\subsubsection{False zeros from local inner minimization}
+\subsubsection{False zeros from local minimization}
 
 Below the safe threshold, the proximal model may be nonconvex.  It is then
 incorrect to substitute an arbitrary local minimizer for the global infimum

@@ -1,16 +1,15 @@
 \section{Preliminaries}
 \label{sec:preliminaries}
 
-The analysis uses three related levels of variational information.  Limiting
-subdifferentials formulate local stationarity and the KKT system;
-level-proximal subdifferentials encode the global quadratic support required
-by an exact SDG value; and Moreau regularization turns weak convexity into
-well-posed proximal constructions.  This section introduces the objects in
-that order.
+Limiting subdifferentials describe local stationarity. To determine
+whether a KKT pair has zero gap we also need a global quadratic
+support at that pair. The level-proximal subdifferential expresses
+this condition, and the Moreau envelope provides a differentiable
+test when the proximal objective is strongly convex.
 
-\subsection{Variational framework}
+\subsection{Stationarity under affine constraints}
 
-\subsubsection{Affine geometry and limiting stationarity}
+\subsubsection{Limiting subgradients on an affine set}
 
 We work in finite-dimensional Euclidean spaces.  The symbols
 \(\ip{\cdot}{\cdot}\) and \(\norm{\cdot}\) denote the Euclidean inner product
@@ -141,7 +140,7 @@ optimality by the global subgradient inequality.  In a nonconvex
 problem it is only a first-order condition: it can hold at a local minimum,
 saddle, or maximum.
 
-\subsubsection{Weak convexity and level-proximal support}
+\subsubsection{Quadratic support for weakly convex functions}
 
 The central curvature hypothesis is weak convexity, in the standard sense of
 \citet[Section~2]{DavisDrusvyatskiy2019}.
@@ -265,9 +264,9 @@ strictly stronger, because it records the least global quadratic support
 needed at the particular point.  The proximal representation of this support
 condition is introduced next.
 
-\subsection{Proximal and primal--dual constructions}
+\subsection{Proximal regularization of the duality gap}
 
-\subsubsection{Moreau envelopes, proximal maps, and conjugacy}
+\subsubsection{Differentiability of the Moreau envelope}
 
 For \(\lambda>0\), the Moreau envelope and proximal mapping of
 \citet[Definition~1.22]{RockafellarWets1998} are

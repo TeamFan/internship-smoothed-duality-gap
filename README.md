@@ -2,9 +2,9 @@
 
 [Read PDF](https://teamfan.github.io/internship-smoothed-duality-gap/smoothed-duality-gaps.pdf) · [GitHub](report/main.pdf) · [LaTeX](report/main.tex) · [References](report/references.bib) · [Experiments](experiments/) · [Citation](CITATION.cff)
 
-What does a zero smoothed duality gap certify when the objective is
-weakly convex? I studied this question during my M2 internship at Télécom
-Paris, LTCI, supervised by Olivier Fercoq.
+My M2 internship at Télécom Paris, LTCI, focused on the zeros of the
+smoothed duality gap for weakly convex objectives. Olivier Fercoq
+supervised the project.
 
 For a proper lower semicontinuous ρ-weakly convex objective with affine
 equalities, the self-centered gap vanishes exactly at the KKT pairs when
